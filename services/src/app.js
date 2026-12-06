@@ -9,7 +9,6 @@ const db = require("./config/database.js");
 const authRoutes = require("./routes/auth-routes.js");
 const accountsRoutes = require("./routes/accounts-routes.js");
 const attendanceReportsRoutes = require("./routes/attendance-reports-routes.js");
-const authRoutes = require("./routes/auth-routes.js");
 const boardGamesRoutes = require("./routes/board-games-routes.js");
 const gradeNStrandsRoutes = require("./routes/grade-n-strands-routes.js");
 const gradeSectionsRoutes = require("./routes/grade-sections-routes.js");
@@ -62,10 +61,9 @@ app.get("/api/health/db", async (req, res) => {
   }
 });
 
-app.use("/api", authRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/accounts", accountsRoutes);
 app.use("/api/attendance-reports", attendanceReportsRoutes);
-app.use("/api/auth", authRoutes);
 app.use("/api/board-games", boardGamesRoutes);
 app.use("/api/grade-n-strands", gradeNStrandsRoutes);
 app.use("/api/grade-sections", gradeSectionsRoutes);

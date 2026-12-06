@@ -1,6 +1,6 @@
 const { StatusCodes, ReasonPhrases } = require("http-status-codes");
 
-const libraryComputerService = require("../services/library_computer-service.js");
+const libraryComputerService = require("../services/library_computers-service");
 
 // CREATE
 const createLibraryComputer = async (req, res) => {
