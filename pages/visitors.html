@@ -129,7 +129,7 @@
         </div>
       </header>
 
-      <!-- VISITOR CONTENT: NOW UNDER THE HEADER -->
+      <!-- VISITOR CONTENT -->
       <main class="p-10 d-flex flex-column gap-5 main-container__h-77">
         <!-- SEARCH, FILTERS AND ADD BUTTON -->
         <section class="d-flex items-center justify-between gap-3 flex-wrap">
@@ -168,105 +168,125 @@
           </button>
         </section>
 
-        <!-- VISITOR TABLE -->
-        <div class="table-wrapper">
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th class="text-center">VISITOR ID</th>
-                <th class="text-center">FULL NAME</th>
-                <th class="text-center">TYPE</th>
-                <th class="text-center">STUDENT ID NO.</th>
-                <th class="text-center">PURPOSE OF VISIT</th>
-                <th class="text-center">DATE</th>
-                <th class="text-center">TIME IN</th>
-                <th class="text-center">TIME OUT</th>
-                <th class="text-center">STATUS</th>
-                <th class="text-center">ACTION</th>
-              </tr>
-            </thead>
-
-            <tbody id="visitorTableBody">
-              <!-- Visitor records will appear here -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- ADD VISITOR POPUP -->
-        <div id="visitorModal" class="d-none position-fixed top-0 left-0 w-100 h-100 bg-light">
-          <div class="w-100 h-100 d-flex items-center justify-center p-10">
-            <div class="bg-white border rounded-xl shadow-md p-6 w-384">
-              <!-- POPUP HEADER -->
-              <div class="d-flex items-center justify-between mb-5">
-                <div>
-                  <p class="text-xs text-primary font-bold">VISITOR MANAGEMENT</p>
-
-                  <h2 class="text-xl font-bold mt-2">Add Visitor</h2>
-
-                  <p class="text-xs text-gray mt-2">Register a new library visitor.</p>
-                </div>
-
-                <button type="button" id="closeVisitorModal" class="btn-outline">✕</button>
+        <!-- VISITOR TABLE AND FORM -->
+        <section class="d-flex flex-row items-start gap-5">
+          <!-- VISITOR RECORDS TABLE -->
+          <div class="flex-1 bg-white border rounded-xl shadow-md overflow-hidden">
+            <!-- TABLE HEADER -->
+            <div class="p-6 border-b d-flex items-center justify-between">
+              <div>
+                <p class="text-xs text-primary font-bold">REGISTERED</p>
+                <h2 class="text-lg font-bold mt-2">Visitor Records</h2>
               </div>
+            </div>
 
-              <!-- VISITOR FORM -->
-              <form id="visitorForm" class="d-flex flex-column gap-4">
-                <div>
-                  <label for="visitorName">Full Name:</label>
-                  <input
-                    type="text"
-                    id="visitorName"
-                    name="visitorName"
-                    class="input"
-                    placeholder="Enter visitor's full name"
-                    required
-                  />
-                </div>
+            <!-- TABLE -->
+            <div class="table-wrapper">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th class="text-center">VISITOR ID</th>
+                    <th class="text-center">FULL NAME</th>
+                    <th class="text-center">TYPE</th>
+                    <th class="text-center">STUDENT ID NO.</th>
+                    <th class="text-center">PURPOSE OF VISIT</th>
+                    <th class="text-center">DATE</th>
+                    <th class="text-center">TIME IN</th>
+                    <th class="text-center">TIME OUT</th>
+                    <th class="text-center">STATUS</th>
+                    <th class="text-center">ACTION</th>
+                  </tr>
+                </thead>
 
-                <div>
-                  <label for="visitorType">Visitor Type:</label>
-                  <select id="visitorType" name="visitorType" class="input" required>
-                    <option value="">Select Visitor Type</option>
-                    <option value="Student">Student</option>
-                    <option value="Teacher">Teacher</option>
-                    <option value="Guest">Guest</option>
-                    <option value="Staff">Staff</option>
-                  </select>
-                </div>
+                <tbody id="visitorTableBody">
+                  <tr>
+                    <td colspan="10" class="text-center">No visitor records found.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-                <div>
-                  <label for="visitorStudentId">Student ID Number:</label>
-                  <input
-                    type="text"
-                    id="visitorStudentId"
-                    name="visitorStudentId"
-                    class="input"
-                    placeholder="Enter student ID (if applicable)"
-                  />
-                </div>
-
-                <div>
-                  <label for="visitorPurpose">Purpose of Visit:</label>
-                  <select id="visitorPurpose" name="visitorPurpose" class="input" required>
-                    <option value="">Select Purpose</option>
-                    <option value="Study">Study</option>
-                    <option value="Research">Research</option>
-                    <option value="Reading">Reading</option>
-                    <option value="Borrowing">Borrowing</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <!-- FORM BUTTONS -->
-                <div class="d-flex justify-between gap-3 mt-2">
-                  <button type="button" id="cancelVisitorButton" class="btn-outline">Cancel</button>
-
-                  <button type="submit" class="btn-primary">Confirm</button>
-                </div>
-              </form>
+            <!-- TABLE FOOTER -->
+            <div class="p-5 bg-light border-t d-flex items-center justify-between">
+              <p class="text-xs text-gray">Visitor Records</p>
+              <p class="text-xs text-gray">Library Attendance System</p>
             </div>
           </div>
-        </div>
+
+          <!-- ADD VISITOR FORM -->
+          <div class="bg-white border rounded-xl shadow-md p-6" style="width: 384px">
+            <!-- FORM HEADER -->
+            <div class="mb-5">
+              <p class="text-xs text-primary font-bold">VISITOR MANAGEMENT</p>
+              <h2 class="text-xl font-bold mt-2">Add Visitor</h2>
+              <p class="text-xs text-gray mt-2">Register a new library visitor.</p>
+            </div>
+
+            <!-- VISITOR FORM -->
+            <form id="visitorForm" class="d-flex flex-column gap-4">
+              <!-- FULL NAME -->
+              <div>
+                <label for="visitorName" class="text-xs text-gray font-bold"> FULL NAME </label>
+
+                <input
+                  type="text"
+                  id="visitorName"
+                  name="visitorName"
+                  class="input mt-2"
+                  placeholder="Enter visitor's full name"
+                  required
+                />
+              </div>
+
+              <!-- VISITOR TYPE -->
+              <div>
+                <label for="visitorType" class="text-xs text-gray font-bold"> VISITOR TYPE </label>
+
+                <select id="visitorType" name="visitorType" class="input mt-2" required>
+                  <option value="">Select Visitor Type</option>
+                  <option value="Student">Student</option>
+                  <option value="Teacher">Teacher</option>
+                  <option value="Guest">Guest</option>
+                  <option value="Staff">Staff</option>
+                </select>
+              </div>
+
+              <!-- STUDENT ID -->
+              <div>
+                <label for="visitorStudentId" class="text-xs text-gray font-bold"> STUDENT ID NUMBER </label>
+
+                <input
+                  type="text"
+                  id="visitorStudentId"
+                  name="visitorStudentId"
+                  class="input mt-2"
+                  placeholder="Enter student ID (if applicable)"
+                />
+              </div>
+
+              <!-- PURPOSE -->
+              <div>
+                <label for="visitorPurpose" class="text-xs text-gray font-bold"> PURPOSE OF VISIT </label>
+
+                <select id="visitorPurpose" name="visitorPurpose" class="input mt-2" required>
+                  <option value="">Select Purpose</option>
+                  <option value="Study">Study</option>
+                  <option value="Research">Research</option>
+                  <option value="Reading">Reading</option>
+                  <option value="Borrowing">Borrowing</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <!-- FORM BUTTONS -->
+              <div class="d-flex items-center gap-3 mt-2">
+                <button type="reset" class="btn-outline flex-1">Clear</button>
+
+                <button type="submit" class="btn-primary flex-1">Confirm</button>
+              </div>
+            </form>
+          </div>
+        </section>
       </main>
 
       <!-- FOOTER -->
@@ -275,6 +295,5 @@
       </footer>
     </div>
     <script type="module" src="../assets/js/main.js"></script>
-    <script type="module" src="../assets/js/pages/visitors.js"></script>
   </body>
 </html>

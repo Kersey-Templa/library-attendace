@@ -143,70 +143,82 @@
           </button>
         </section>
 
-        <!-- SECTION TABLE -->
-        <div class="table-wrapper">
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th class="text-center">SECTION CODE</th>
-                <th class="text-center">STRAND</th>
-                <th class="text-center">GRADE LEVEL</th>
-                <th class="text-center">ADVISER</th>
-                <th class="text-center">ACTIONS</th>
-              </tr>
-            </thead>
+        <!-- SECTION CONTENT -->
+        <div class="d-flex items-start gap-6 flex-1">
+          <!-- SECTION TABLE - LEFT SIDE -->
+          <section class="flex-1">
+            <div class="mb-5">
+              <h2 class="text-xl font-bold">Section Records</h2>
+              <p class="text-xs text-gray mt-2">View and manage registered sections.</p>
+            </div>
 
-            <tbody id="sectionTableBody">
-              <!-- JavaScript displays section records here -->
-            </tbody>
-          </table>
-        </div>
+            <!-- SECTION TABLE -->
+            <div class="bg-white border rounded-xl shadow-sm overflow-hidden">
+              <div class="table-wrapper">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th class="text-center">SECTION CODE</th>
+                      <th class="text-center">STRAND</th>
+                      <th class="text-center">GRADE LEVEL</th>
+                      <th class="text-center">ADVISER</th>
+                      <th class="text-center">ACTIONS</th>
+                    </tr>
+                  </thead>
 
-        <!-- TABLE FOOTER -->
-        <footer class="pl-10 d-flex flex-row items-center footer__h-5">
-          <p class="text-xs text-gray">2026 Library Attendance Monitoring System. All rights reserved.</p>
-        </footer>
+                  <tbody id="sectionTableBody">
+                    <tr>
+                      <td colspan="5" class="text-center text-gray p-5">No section records found.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
 
-        <!-- ADD SECTION MODAL -->
-        <div id="sectionModal" class="d-none position-fixed top-0 left-0 w-100 h-100 bg-light">
-          <div class="w-100 h-100 d-flex items-center justify-center p-10">
-            <div class="bg-white border rounded-xl shadow-md p-6 w-384">
-              <div class="d-flex items-center justify-between mb-5">
-                <div>
-                  <p class="text-xs text-primary font-bold">SECTION MANAGEMENT</p>
+          <!-- ADD SECTION FORM - RIGHT SIDE -->
+          <aside id="sectionFormContainer" class="w-384 flex-shrink-0">
+            <div class="bg-white border rounded-xl shadow-sm p-6">
+              <!-- FORM HEADER -->
+              <div class="mb-5">
+                <p class="text-xs text-primary font-bold">SECTION MANAGEMENT</p>
 
-                  <h2 class="text-xl font-bold mt-2">Add Section</h2>
+                <h2 class="text-xl font-bold mt-2">Add Section</h2>
 
-                  <p class="text-xs text-gray mt-2">Register a new section.</p>
-                </div>
-
-                <button type="button" id="closeSectionModal" class="btn-outline">✕</button>
+                <p class="text-xs text-gray mt-2">Register a new section.</p>
               </div>
 
+              <!-- SECTION FORM -->
               <form id="sectionForm" class="d-flex flex-column gap-4">
+                <!-- SCHOOL YEAR -->
                 <div>
-                  <label for="sectionSchoolYear">School Year:</label>
+                  <label for="sectionSchoolYear"> School Year: </label>
 
                   <select id="sectionSchoolYear" name="school_year" class="input" required>
                     <option value="">Select School Year</option>
                   </select>
                 </div>
 
+                <!-- GRADE AND STRAND -->
                 <div>
-                  <label for="sectionGradeStrand">Grade and Strand:</label>
+                  <label for="sectionGradeStrand"> Grade and Strand: </label>
 
                   <select id="sectionGradeStrand" name="grade_strand" class="input" required>
                     <option value="">Select Grade and Strand</option>
                   </select>
                 </div>
 
+                <!-- STAFF / ADVISER -->
                 <div>
-                  <label for="staff">Staff / Adviser:</label>
+                  <label for="staff"> Staff / Adviser: </label>
+
                   <input type="text" id="staff" name="staff" class="input" placeholder="Enter adviser name" required />
                 </div>
 
+                <!-- SECTION NAME -->
                 <div>
-                  <label for="section_name">Section Name:</label>
+                  <label for="section_name"> Section Name: </label>
+
                   <input
                     type="text"
                     id="section_name"
@@ -217,8 +229,10 @@
                   />
                 </div>
 
+                <!-- DESCRIPTION -->
                 <div>
-                  <label for="description">Description:</label>
+                  <label for="description"> Description: </label>
+
                   <textarea
                     id="description"
                     name="description"
@@ -228,18 +242,22 @@
                   ></textarea>
                 </div>
 
-                <div class="d-flex justify-between gap-3 mt-2">
-                  <button type="button" id="cancelSectionButton" class="btn-outline">Cancel</button>
+                <!-- FORM BUTTONS -->
+                <div class="d-flex items-center gap-3 mt-3">
+                  <button type="reset" class="btn-outline flex-1">Clear</button>
 
-                  <button type="submit" class="btn-primary">Confirm Section</button>
+                  <button type="submit" class="btn-primary flex-1">Confirm Section</button>
                 </div>
               </form>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
+      <!-- FOOTER -->
+      <footer class="pl-10 d-flex flex-row items-center footer__h-5">
+        <p class="text-xs text-gray">2026 Library Attendance Monitoring System. All rights reserved.</p>
+      </footer>
     </div>
     <script type="module" src="../../assets/js/main.js"></script>
-    <script type="module" src="../../assets/js/pages/section.js"></script>
   </body>
 </html>

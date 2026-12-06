@@ -129,6 +129,7 @@
         </div>
       </header>
 
+      <!-- MAIN CONTENT -->
       <main class="p-10 d-flex flex-column gap-5 main-container__h-77">
         <!-- SEARCH AND ADD BUTTON -->
         <section class="d-flex items-center justify-between gap-5">
@@ -142,58 +143,65 @@
           </button>
         </section>
 
-        <!-- TABLE -->
-        <div class="table-wrapper">
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th class="text-center">GRADE</th>
-                <th class="text-center">STRAND</th>
-                <th class="text-center">DESCRIPTION</th>
-                <th class="text-center">ACTIONS</th>
-              </tr>
-            </thead>
+        <!-- GRADE AND STRAND CONTENT -->
+        <div class="d-flex items-start gap-6 flex-1">
+          <!-- GRADE AND STRAND TABLE - LEFT SIDE -->
+          <section class="flex-1">
+            <div class="mb-5">
+              <h2 class="text-xl font-bold">Grade and Strand Records</h2>
+              <p class="text-xs text-gray mt-2">View and manage registered grades and strands.</p>
+            </div>
 
-            <tbody id="gradeStrandTableBody">
-              <!-- Grade and strand records will appear here -->
-            </tbody>
-          </table>
-        </div>
+            <!-- TABLE -->
+            <div class="bg-white border rounded-xl shadow-sm overflow-hidden">
+              <div class="table-wrapper">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th class="text-center">GRADE</th>
+                      <th class="text-center">STRAND</th>
+                      <th class="text-center">DESCRIPTION</th>
+                      <th class="text-center">ACTIONS</th>
+                    </tr>
+                  </thead>
 
-        <!-- TABLE FOOTER -->
-        <footer class="pl-10 d-flex flex-row items-center footer__h-5">
-          <p class="text-xs text-gray">2026 Library Attendance Monitoring System. All rights reserved.</p>
-        </footer>
+                  <tbody id="gradeStrandTableBody">
+                    <tr>
+                      <td colspan="4" class="text-center text-gray p-5">No grade and strand records found.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
 
-        <!-- ADD GRADE AND STRAND MODAL -->
-        <div id="gradeStrandModal" class="d-none position-fixed top-0 left-0 w-100 h-100 bg-light">
-          <div class="w-100 h-100 d-flex items-center justify-center p-10">
-            <div class="bg-white border rounded-xl shadow-md p-6 w-384">
+          <!-- ADD GRADE AND STRAND FORM - RIGHT SIDE -->
+          <aside id="gradeStrandFormContainer" class="w-384 flex-shrink-0">
+            <div class="bg-white border rounded-xl shadow-sm p-6">
               <!-- FORM HEADER -->
-              <div class="d-flex items-center justify-between mb-5">
-                <div>
-                  <p class="text-xs text-primary font-bold">GRADE AND STRAND MANAGEMENT</p>
+              <div class="mb-5">
+                <p class="text-xs text-primary font-bold">GRADE AND STRAND MANAGEMENT</p>
 
-                  <h2 class="text-xl font-bold mt-2">Add Grade and Strand</h2>
+                <h2 class="text-xl font-bold mt-2">Add Grade and Strand</h2>
 
-                  <p class="text-xs text-gray mt-2">Register a new grade and strand.</p>
-                </div>
-
-                <button type="button" id="closeGradeStrandModal" class="btn-outline">✕</button>
+                <p class="text-xs text-gray mt-2">Register a new grade and strand.</p>
               </div>
 
               <!-- FORM -->
               <form id="gradeStrandForm" class="d-flex flex-column gap-4">
+                <!-- SCHOOL YEAR -->
                 <div>
-                  <label for="strandSchoolYear">School Year:</label>
+                  <label for="strandSchoolYear"> School Year: </label>
 
                   <select id="strandSchoolYear" name="school_year" class="input" required>
                     <option value="">Select School Year</option>
                   </select>
                 </div>
 
+                <!-- GRADE LEVEL -->
                 <div>
-                  <label for="grade_level">Grade Level:</label>
+                  <label for="grade_level"> Grade Level: </label>
+
                   <input
                     type="text"
                     id="grade_level"
@@ -204,13 +212,17 @@
                   />
                 </div>
 
+                <!-- STRAND -->
                 <div>
-                  <label for="strand">Strand:</label>
+                  <label for="strand"> Strand: </label>
+
                   <input type="text" id="strand" name="strand" class="input" placeholder="e.g., STEM" required />
                 </div>
 
+                <!-- DESCRIPTION -->
                 <div>
-                  <label for="description">Description:</label>
+                  <label for="description"> Description: </label>
+
                   <textarea
                     id="description"
                     name="description"
@@ -220,18 +232,22 @@
                   ></textarea>
                 </div>
 
-                <div class="d-flex justify-between gap-3 mt-2">
-                  <button type="button" id="cancelGradeStrandButton" class="btn-outline">Cancel</button>
+                <!-- FORM BUTTONS -->
+                <div class="d-flex items-center gap-3 mt-3">
+                  <button type="reset" class="btn-outline flex-1">Clear</button>
 
-                  <button type="submit" class="btn-primary">Confirm</button>
+                  <button type="submit" class="btn-primary flex-1">Confirm</button>
                 </div>
               </form>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
+      <!-- FOOTER -->
+      <footer class="pl-10 d-flex flex-row items-center footer__h-5">
+        <p class="text-xs text-gray">2026 Library Attendance Monitoring System. All rights reserved.</p>
+      </footer>
     </div>
     <script type="module" src="../../assets/js/main.js"></script>
-    <script type="module" src="../../assets/js/pages/strand.js"></script>
   </body>
 </html>

@@ -133,13 +133,12 @@
         <!-- ACCOUNT CONTENT -->
         <main class="p-10 flex-1">
           <div class="d-flex items-start gap-6">
-            <!-- ACCOUNT TABLE - MIDDLE -->
+            <!-- ACCOUNT TABLE - LEFT SIDE -->
             <section class="flex-1">
               <!-- TABLE TITLE -->
               <div class="mb-5 d-flex items-center justify-between">
                 <div>
                   <h2 class="text-xl font-bold">Accounts</h2>
-
                   <p class="text-xs text-gray mt-2">View and manage registered accounts.</p>
                 </div>
 
@@ -152,18 +151,18 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-
                       <th>FULL NAME</th>
-
                       <th>STATUS</th>
-
                       <th>ROLE</th>
-
                       <th>ACTIONS</th>
                     </tr>
                   </thead>
 
-                  <tbody></tbody>
+                  <tbody id="accountTableBody">
+                    <tr>
+                      <td colspan="5" class="text-center text-gray p-5">No accounts found.</td>
+                    </tr>
+                  </tbody>
                 </table>
 
                 <!-- VIEW ALL -->
@@ -174,14 +173,14 @@
             </section>
 
             <!-- ADD ACCOUNT FORM - RIGHT SIDE -->
-            <aside id="accountFormContainer" class="w-384 flex-shrink-0 d-none">
+            <aside id="accountFormContainer" class="w-384 flex-shrink-0">
               <div class="bg-white border rounded-xl shadow-sm p-10">
                 <form class="d-flex flex-column gap-5" action="" id="accountForm">
                   <!-- FORM TITLE -->
                   <div class="mb-2">
                     <p class="text-xs text-primary font-bold">ACCOUNT MANAGEMENT</p>
 
-                    <h1 class="text-xl font-bold mt-2">Add Accounts</h1>
+                    <h1 class="text-xl font-bold mt-2">Add Account</h1>
 
                     <p class="text-xs text-gray mt-2">Create a new library system account.</p>
                   </div>
@@ -232,11 +231,8 @@
 
                     <select class="mt-1 input" name="role" id="role">
                       <option value="">Select role</option>
-
                       <option value="admin">Admin</option>
-
                       <option value="teacher">Teacher</option>
-
                       <option value="staff">Staff</option>
                     </select>
                   </div>
@@ -267,7 +263,6 @@
 
                     <button type="submit" class="btn-primary flex-1">Add Account</button>
                   </div>
-                  <button type="button" class="btn-outline" id="cancelAccountButton">Cancel</button>
                 </form>
               </div>
             </aside>
@@ -281,6 +276,5 @@
       </div>
     </div>
     <script type="module" src="../assets/js/main.js"></script>
-    <script type="module" src="../assets/js/pages/staff-accounts.js"></script>
   </body>
 </html>
