@@ -15,4 +15,4 @@ router.post("/", schoolYearsController.createSchoolYear);
 router.put("/:id", schoolYearsController.updateSchoolYear);
 router.delete("/:id", schoolYearsController.deleteSchoolYear);
 
-module.export = router;
+module.exports = router;

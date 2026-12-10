@@ -13,4 +13,4 @@ router.post("/", libraryStaffDutiesController.createLibraryStaffDuty);
 router.put("/:id", libraryStaffDutiesController.updateLibraryStaffDuty);
 router.delete("/:id", libraryStaffDutiesController.deleteLibraryStaffDuty);
 
-module.export = router;
+module.exports = router;

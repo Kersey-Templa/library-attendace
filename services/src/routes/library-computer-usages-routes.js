@@ -13,4 +13,4 @@ router.post("/", libraryComputerUsagesController.createLibraryComputerUsage);
 router.put("/:id", libraryComputerUsagesController.updateLibraryComputerUsage);
 router.delete("/:id", libraryComputerUsagesController.deleteLibraryComputerUsage);
 
-module.export = router;
+module.exports = router;

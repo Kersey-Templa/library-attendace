@@ -14,4 +14,4 @@ router.post("/", roleController.createRole);
 router.put("/", roleController.updateRole);
 router.delete("/", roleController.deleteRole);
 
-module.export = router;
+module.exports = router;

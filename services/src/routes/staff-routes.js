@@ -15,4 +15,4 @@ router.post("/", staffController.createStaff);
 router.put("/:id", staffController.updateStaff);
 router.delete("/:id", staffController.deleteStaff);
 
-module.export = router;
+module.exports = router;

@@ -13,4 +13,4 @@ router.post("/", boardGamesController.createBoardGame);
 router.put("/:id", boardGamesController.updateBoardGame);
 router.delete("/:id", boardGamesController.deleteBoardGame);
 
-module.export = router;
+module.exports = router;

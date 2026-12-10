@@ -17,4 +17,4 @@ router.post("/", gradeSectionsController.createGradeSection);
 router.put("/:id", gradeSectionsController.updateGradeSection);
 router.delete("/:id", gradeSectionsController.deleteGradeSection);
 
-module.export = router;
+module.exports = router;

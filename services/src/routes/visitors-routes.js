@@ -13,4 +13,4 @@ router.post("/", visitorsController.createVisitor);
 router.put("/:id", visitorsController.updateVisitor);
 router.delete("/id", visitorsController.deleteVisitor);
 
-module.export = router;
+module.exports = router;
